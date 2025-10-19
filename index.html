@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>🌸 Chúc Mừng 20/10 🌸</title>
+
+<style>
+* {
+margin: 0;
+padding: 0;
+box-sizing: border-box;
+}
+body {
+height: 100vh;
+display: flex;
+flex-direction: column;
+justify-content: center;
+align-items: center;
+background: radial-gradient(circle at center, #ffb6c1, #ff69b4, #ff1493);
+overflow: hidden;
+text-align: center;
+font-family: 'Segoe UI', sans-serif;
+}
+
+h1 {
+font-size: 3rem;
+color: #fff;
+text-shadow: 0 0 20px #ff00c8, 0 0 40px #fff;
+animation: glow 2s ease-in-out infinite alternate;
+}
+@keyframes glow {
+from { text-shadow: 0 0 10px #fff, 0 0 20px #ff69b4; }
+to { text-shadow: 0 0 25px #fff, 0 0 60px #ff1493; }
+}
+
+p {
+width: 80%;
+font-size: 1.2rem;
+color: #fff;
+margin-top: 20px;
+line-height: 1.6;
+text-shadow: 0 0 8px #ff9;
+animation: fadeIn 4s ease-in-out;
+}
+@keyframes fadeIn {
+from { opacity: 0; transform: translateY(30px); }
+to { opacity: 1; transform: translateY(0); }
+}
+
+img {
+margin-top: 30px;
+width: 200px;
+height: 200px;
+border-radius: 50%;
+object-fit: cover;
+box-shadow: 0 0 20px #fff, 0 0 40px #ff1493;
+animation: pulse 3s infinite ease-in-out;
+}
+@keyframes pulse {
+0%, 100% { transform: scale(1); }
+50% { transform: scale(1.1); }
+}
+
+/* Hiệu ứng trái tim bay */
+.heart {
+position: absolute;
+color: #ff004c;
+font-size: 20px;
+animation: floatUp 5s linear infinite;
+opacity: 0.8;
+}
+@keyframes floatUp {
+0% { transform: translateY(0) scale(1); opacity: 1; }
+100% { transform: translateY(-100vh) scale(0.5); opacity: 0; }
+}
+
+/* Hoa rơi */
+.flower {
+position: absolute;
+color: #fff0f5;
+font-size: 18px;
+animation: fall 8s linear infinite;
+}
+@keyframes fall {
+0% { transform: translateY(-10vh) rotate(0deg); opacity: 1; }
+100% { transform: translateY(100vh) rotate(360deg); opacity: 0; }
+}
+
+/* Pháo hoa */
+canvas {
+position: absolute;
+top: 0;
+left: 0;
+pointer-events: none;
+}
+</style>
+</head>
+<body>
+<h1>💐 Chúc Ngày Phụ Nữ Việt Nam 20/10 💐</h1>
+<p>
+Chúc Quỳnh Anh, người con gái anh yêu mãi xinh đẹp, dễ thương, luôn tươi cười hạnh phúc :>>> <br>
+Cảm ơn em vì đã xuất hiện trong cuộc đời anh — làm cuộc sống của anh trở nên rực rỡ, hạnh phúc và vui vẻ. 😘❤️💖
+</p>
+<img src="https://scontent.fhan15-1.fna.fbcdn.net/v/t39.30808-6/482006252_1184369186631080_8825833777089379864_n.jpg?_nc_cat=106&ccb=1-7&_nc_sid=833d8c&_nc_ohc=gyc020l_xPEQ7kNvwEeHD0-&_nc_oc=AdkASw1Kvlv4w0T65huCJTjnonTI2hUmWYeaZSEspGxl3ICGf-8mTzhZfN5f0Hm_1ZY&_nc_zt=23&_nc_ht=scontent.fhan15-1.fna&_nc_gid=I5jLG9MvzIBXHYKPOt3Qiw&oh=00_AfdNeWVb4ZxEDWGAepyEEXV-Dk9QyDAt6IBSd0AXt112zw&oe=68FACD5A" alt="Ảnh người yêu">
+
+<canvas id="fireworks"></canvas>
+
+<script>
+// Hiệu ứng trái tim bay
+setInterval(() => {
+const heart = document.createElement("div");
+heart.className = "heart";
+heart.innerHTML = "❤️";
+heart.style.left = Math.random() * 100 + "vw";
+heart.style.fontSize = Math.random() * 20 + 15 + "px";
+heart.style.animationDuration = (Math.random() * 3 + 4) + "s";
+document.body.appendChild(heart);
+setTimeout(() => heart.remove(), 5000);
+}, 400);
+
+// Hoa rơi
+setInterval(() => {
+const flower = document.createElement("div");
+flower.className = "flower";
+flower.innerHTML = "🌸";
+flower.style.left = Math.random() * 100 + "vw";
+flower.style.fontSize = Math.random() * 20 + 10 + "px";
+flower.style.animationDuration = (Math.random() * 5 + 5) + "s";
+document.body.appendChild(flower);
+setTimeout(() => flower.remove(), 8000);
+}, 800);
+
+// Pháo hoa
+const canvas = document.getElementById("fireworks");
+const ctx = canvas.getContext("2d");
+let w = canvas.width = window.innerWidth;
+let h = canvas.height = window.innerHeight;
+
+window.addEventListener("resize", () => {
+w = canvas.width = window.innerWidth;
+h = canvas.height = window.innerHeight;
+});
+
+function random(min, max) { return Math.random() * (max - min) + min; }
+let particles = [];
+
+function createFirework() {
+const x = random(0, w);
+const y = random(h * 0.2, h * 0.5);
+const color = `hsl(${random(0, 360)}, 100%, 70%)`;
+for (let i = 0; i < 50; i++) {
+particles.push({
+x, y,
+dx: random(-3, 3),
+dy: random(-3, 3),
+life: random(50, 100),
+color
+});
+}
+}
+
+function animate() {
+ctx.clearRect(0, 0, w, h);
+particles.forEach((p, i) => {
+p.x += p.dx;
+p.y += p.dy;
+p.dy += 0.05;
+p.life--;
+ctx.beginPath();
+ctx.arc(p.x, p.y, 2, 0, Math.PI * 2);
+ctx.fillStyle = p.color;
+ctx.fill();
+if (p.life <= 0) particles.splice(i, 1);
+});
+requestAnimationFrame(animate);
+}
+
+setInterval(createFirework, 1500);
+animate();
+</script>
+</body>
+</html>
